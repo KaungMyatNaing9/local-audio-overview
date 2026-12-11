@@ -58,24 +58,31 @@ This repository is MIT licensed. The owner is Kaung (GitHub
 
 ## Install
 
-Tested on Python 3.12. `pydub` still imports the standard-library `audioop`
-module, which Python 3.13 removes, so stay on 3.10, 3.11, or 3.12.
+Tested on Python 3.12. The CLI refuses other versions. `pydub` still imports
+the standard-library `audioop` module, which Python 3.13 removes, so stay on
+3.10, 3.11, or 3.12.
 
-System packages:
+One command creates the virtualenv, installs the package, and downloads Kokoro.
+On Debian or Ubuntu it also installs `ffmpeg` and `espeak-ng` with sudo:
+
+```bash
+bash scripts/setup.sh
+source .venv/bin/activate
+```
+
+Or do those steps yourself:
 
 ```bash
 sudo apt install ffmpeg espeak-ng
-```
-
-`ffmpeg` writes the MP3 and embeds chapters. `espeak-ng` is what the Kokoro
-phonemizer uses.
-
-```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[kokoro,dev]"
 audio-overview download-models
 ```
+
+`ffmpeg` writes the MP3 and embeds chapters. A `.wav` path does not need it.
+`kokoro-onnx` ships an espeak-ng library for phonemes. If that library does
+not load, install the system `espeak-ng` package and run the command again.
 
 `download-models` saves `kokoro-v1.0.onnx` (about 311 MB) and `voices-v1.0.bin`
 (about 27 MB) under `~/.cache/audio-overview/`. `--variant int8` downloads the
@@ -222,23 +229,26 @@ are not scored. Install the extra with `pip install -e ".[entailment]"`.
 `AUDIO_OVERVIEW_NLI_MODEL` can point at the model directory.
 
 The labeled lines live in `tests/fixtures/grounding_labels.json`. This command
-prints the comparison. The figures below are its stdout:
+prints the comparison:
 
 ```bash
 python scripts/compare_grounding.py
 ```
 
+This is a tiny synthetic set of hand-labeled lines. It is not a benchmark.
+The figures below are that command's stdout:
+
 ```text
 model: cross-encoder/nli-deberta-v3-xsmall
 threshold: 0.5
-labeled: 12
-supported: 5
-unsupported: 7
-lexical_correct: 8
-entailment_correct: 12
-lexical_missed_unsupported: 4
-entailment_missed_unsupported: 0
-disagreements: 4
+labeled: 66
+supported: 31
+unsupported: 35
+lexical_correct: 42
+entailment_correct: 64
+lexical_missed_unsupported: 24
+entailment_missed_unsupported: 1
+disagreements: 24
 ```
 
 The first run downloads the weights. The test suite does not.
@@ -258,12 +268,12 @@ model.
 Without those weights, `pytest -rs` reported:
 
 ```text
-59 passed, 2 skipped
-SKIPPED [1] tests/test_e2e.py:63: Kokoro weights are not downloaded
-SKIPPED [1] tests/test_entailment.py:168: NLI model weights are not downloaded
+62 passed, 2 skipped
+SKIPPED [1] tests/test_e2e.py:79: Kokoro weights are not downloaded
+SKIPPED [1] tests/test_entailment.py:171: NLI model weights are not downloaded
 ```
 
-The 59 passed tests are what CI runs. The two skipped tests need downloaded
+The 62 passed tests are what CI runs. The two skipped tests need downloaded
 weights, and neither test uses the network. One synthesizes two Kokoro lines
 (`audio-overview download-models`). The other scores the labeled lines above
 once `python scripts/compare_grounding.py` has saved the NLI model.

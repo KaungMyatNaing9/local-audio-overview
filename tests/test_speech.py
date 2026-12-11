@@ -2,8 +2,10 @@ import wave
 from pathlib import Path
 
 import numpy as np
+import pytest
 from pydub import AudioSegment
 
+from audio_overview.errors import AudioOverviewError
 from audio_overview.speech.stitch import chapters_from, render_speech, write_audio
 from audio_overview.speech.tone import ToneEngine
 from audio_overview.types import ScriptLine
@@ -55,6 +57,13 @@ def test_stitch_inserts_a_longer_pause_between_sections() -> None:
     assert chapters[0].start_ms == 0
     assert chapters[0].end_ms <= chapters[1].start_ms
     assert chapters[-1].end_ms == len(segment)
+
+
+def test_missing_ffmpeg_explains_how_to_install(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("audio_overview.speech.stitch.shutil.which", lambda _name: None)
+    segment = AudioSegment.silent(duration=200, frame_rate=24000)
+    with pytest.raises(AudioOverviewError, match="ffmpeg was not found"):
+        write_audio(segment, tmp_path / "episode.mp3", [], title="Test", artist="Maya")
 
 
 def test_mp3_and_wav_round_trip(tmp_path: Path) -> None:

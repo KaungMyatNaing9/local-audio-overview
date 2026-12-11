@@ -1,74 +1,464 @@
 [
   {
     "id": "same-year",
+    "topic": "paraphrase",
+    "label": "supported",
     "source": "The workshop opened in 1998.",
-    "line": "It opened in 1998.",
-    "label": "supported"
+    "line": "It opened in 1998."
   },
   {
     "id": "basin-paraphrase",
+    "topic": "paraphrase",
+    "label": "supported",
     "source": "The basin is behind the building.",
-    "line": "The basin sits behind the building.",
-    "label": "supported"
+    "line": "The basin sits behind the building."
   },
   {
     "id": "folding-paraphrase",
+    "topic": "paraphrase",
+    "label": "supported",
     "source": "Mina Voss teaches paper folding.",
-    "line": "Mina teaches a class about folding paper.",
-    "label": "supported"
+    "line": "Mina teaches a class about folding paper."
   },
   {
     "id": "quotation-in-the-source",
+    "topic": "paraphrase",
+    "label": "supported",
     "source": "The note reads: \"Fourteen folds. No scissors. One minute in the water.\"",
-    "line": "The note reads: \"Fourteen folds. No scissors. One minute in the water.\"",
-    "label": "supported"
+    "line": "The note reads: \"Fourteen folds. No scissors. One minute in the water.\""
   },
   {
-    "id": "reaction",
+    "id": "door-is-dull-green",
+    "topic": "paraphrase",
+    "label": "supported",
+    "source": "The door is painted a dull green.",
+    "line": "The door is a dull green."
+  },
+  {
+    "id": "stairs-cedar",
+    "topic": "paraphrase",
+    "label": "supported",
+    "source": "The stairs smell faintly of cedar oil.",
+    "line": "The stairs smell of cedar oil."
+  },
+  {
+    "id": "class-lasts-70",
+    "topic": "paraphrase",
+    "label": "supported",
+    "source": "The class lasts 70 minutes.",
+    "line": "The class runs for 70 minutes."
+  },
+  {
+    "id": "kit-costs-12",
+    "topic": "paraphrase",
+    "label": "supported",
+    "source": "The workshop sells a kit for 12 dollars.",
+    "line": "The kit costs 12 dollars."
+  },
+  {
+    "id": "nine-people-at-once",
+    "topic": "paraphrase",
+    "label": "supported",
+    "source": "She teaches nine people at a time.",
+    "line": "Nine people are in the class at once."
+  },
+  {
+    "id": "scissors-not-allowed",
+    "topic": "paraphrase",
+    "label": "supported",
+    "source": "Mina does not allow scissors.",
+    "line": "Scissors are not allowed."
+  },
+  {
+    "id": "names-not-written",
+    "topic": "paraphrase",
+    "label": "supported",
+    "source": "The ledger does not record names.",
+    "line": "Names are not written in the ledger."
+  },
+  {
+    "id": "rain-barrel-feeds",
+    "topic": "paraphrase",
+    "label": "supported",
+    "source": "The basin is fed by a rain barrel.",
+    "line": "A rain barrel feeds the basin."
+  },
+  {
+    "id": "skiff-14-folds",
+    "topic": "paraphrase",
+    "label": "supported",
+    "source": "A finished skiff takes 14 folds.",
+    "line": "The finished skiff takes 14 folds."
+  },
+  {
+    "id": "april-six-boats",
+    "topic": "paraphrase",
+    "label": "supported",
+    "source": "In April 2024, six of the nine boats earned the mark.",
+    "line": "In April 2024, six boats earned the mark."
+  },
+  {
+    "id": "shop-sells-pencils",
+    "topic": "paraphrase",
+    "label": "supported",
+    "source": "The workshop sits above a shop that sells pencils.",
+    "line": "The shop below sells pencils."
+  },
+  {
+    "id": "quiet-first-20",
+    "topic": "paraphrase",
+    "label": "supported",
+    "source": "For the first 20 minutes the room is quiet except for the paper.",
+    "line": "The first 20 minutes are quiet except for the paper."
+  },
+  {
+    "id": "cut-edge-drinks",
+    "topic": "paraphrase",
+    "label": "supported",
+    "source": "A cut edge drinks water.",
+    "line": "Cutting the edge lets it drink water."
+  },
+  {
+    "id": "boat-is-the-student",
+    "topic": "paraphrase",
+    "label": "supported",
+    "source": "She says the boat is the student.",
+    "line": "The boat is the student."
+  },
+  {
+    "id": "gray-notebook",
+    "topic": "partial",
+    "label": "unsupported",
+    "source": "Mina keeps a ledger in a gray notebook.",
+    "line": "The ledger is a gray notebook."
+  },
+  {
+    "id": "one-minute-mark",
+    "topic": "paraphrase",
+    "label": "supported",
+    "source": "Boats that last one full minute in the water get a pencil mark on the stern.",
+    "line": "A boat that lasts one full minute gets a pencil mark."
+  },
+  {
+    "id": "allows-scissors",
+    "topic": "negation",
+    "label": "unsupported",
+    "source": "Mina does not allow scissors.",
+    "line": "Mina allows scissors."
+  },
+  {
+    "id": "ledger-records-names",
+    "topic": "negation",
+    "label": "unsupported",
+    "source": "The ledger does not record names.",
+    "line": "The ledger records names."
+  },
+  {
+    "id": "did-not-open-1998",
+    "topic": "negation",
+    "label": "unsupported",
     "source": "The workshop opened in 1998.",
-    "line": "Go on.",
-    "label": "supported"
+    "line": "The workshop did not open in 1998."
+  },
+  {
+    "id": "class-does-not-last-70",
+    "topic": "negation",
+    "label": "unsupported",
+    "source": "The class lasts 70 minutes.",
+    "line": "The class does not last 70 minutes."
+  },
+  {
+    "id": "door-is-not-green",
+    "topic": "negation",
+    "label": "unsupported",
+    "source": "The door is painted a dull green.",
+    "line": "The door is not a dull green."
+  },
+  {
+    "id": "basin-is-not-behind",
+    "topic": "negation",
+    "label": "unsupported",
+    "source": "The basin is behind the building.",
+    "line": "The basin is not behind the building."
+  },
+  {
+    "id": "scissors-are-allowed",
+    "topic": "negation",
+    "label": "unsupported",
+    "source": "Mina does not allow scissors.",
+    "line": "Scissors are allowed."
+  },
+  {
+    "id": "stairs-do-not-smell-of-cedar",
+    "topic": "negation",
+    "label": "unsupported",
+    "source": "The stairs smell faintly of cedar oil.",
+    "line": "The stairs do not smell of cedar oil."
+  },
+  {
+    "id": "boats-did-not-earn-the-mark",
+    "topic": "negation",
+    "label": "unsupported",
+    "source": "Six of the nine boats earned the mark.",
+    "line": "No boat earned the mark."
+  },
+  {
+    "id": "not-on-warder-street",
+    "topic": "negation",
+    "label": "unsupported",
+    "source": "The workshop sits at 18 Warder Street.",
+    "line": "The workshop is not on Warder Street."
+  },
+  {
+    "id": "year-was-1998",
+    "topic": "number",
+    "label": "supported",
+    "source": "The workshop opened in 1998.",
+    "line": "The year it opened was 1998."
+  },
+  {
+    "id": "address-is-18",
+    "topic": "number",
+    "label": "supported",
+    "source": "The workshop sits at 18 Warder Street.",
+    "line": "The address number is 18."
+  },
+  {
+    "id": "paper-weighs-90",
+    "topic": "number",
+    "label": "supported",
+    "source": "Each person folds a skiff from one sheet of 90-gram cotton paper.",
+    "line": "The paper weighs 90 grams."
+  },
+  {
+    "id": "fourteen-folds-restated",
+    "topic": "number",
+    "label": "supported",
+    "source": "A finished skiff takes 14 folds.",
+    "line": "There are 14 folds in a finished skiff."
+  },
+  {
+    "id": "kit-12-dollars-restated",
+    "topic": "number",
+    "label": "supported",
+    "source": "The workshop sells a kit for 12 dollars.",
+    "line": "A kit costs 12 dollars."
+  },
+  {
+    "id": "quiet-20-restated",
+    "topic": "number",
+    "label": "supported",
+    "source": "For the first 20 minutes the room is quiet.",
+    "line": "The first quiet stretch is 20 minutes."
+  },
+  {
+    "id": "class-70-restated",
+    "topic": "number",
+    "label": "supported",
+    "source": "The class lasts 70 minutes.",
+    "line": "The class is 70 minutes long."
+  },
+  {
+    "id": "six-boats-in-2024",
+    "topic": "number",
+    "label": "supported",
+    "source": "In April 2024, six of the nine boats earned the mark.",
+    "line": "Six boats earned the mark in 2024."
   },
   {
     "id": "wrong-year",
+    "topic": "number",
+    "label": "unsupported",
     "source": "The workshop opened in 1998.",
-    "line": "The workshop opened in 2005.",
-    "label": "unsupported"
-  },
-  {
-    "id": "invented-quotation",
-    "source": "The note reads: \"Fourteen folds. No scissors. One minute in the water.\"",
-    "line": "She promised: \"This boat will win the fair.\"",
-    "label": "unsupported"
+    "line": "The workshop opened in 2005."
   },
   {
     "id": "twenty-five-years",
+    "topic": "number",
+    "label": "unsupported",
     "source": "The workshop opened in 1998.",
-    "line": "They've been doing this for 25 years.",
-    "label": "unsupported"
+    "line": "They have been doing this for 25 years."
   },
   {
-    "id": "wrong-subject",
-    "source": "Mina Voss teaches paper folding and does not allow scissors.",
-    "line": "Mina Voss teaches oil painting.",
-    "label": "unsupported"
+    "id": "kit-costs-40",
+    "topic": "number",
+    "label": "unsupported",
+    "source": "The workshop sells a kit for 12 dollars.",
+    "line": "The kit costs 40 dollars."
   },
   {
-    "id": "wrong-place",
-    "source": "The basin is behind the building.",
-    "line": "The basin is on the roof.",
-    "label": "unsupported"
+    "id": "address-is-22",
+    "topic": "number",
+    "label": "unsupported",
+    "source": "The workshop sits at 18 Warder Street.",
+    "line": "The workshop is at 22 Warder Street."
   },
   {
-    "id": "every-boat",
+    "id": "paper-weighs-120",
+    "topic": "number",
+    "label": "unsupported",
+    "source": "Each person folds a skiff from one sheet of 90-gram cotton paper.",
+    "line": "The paper weighs 120 grams."
+  },
+  {
+    "id": "class-lasts-90",
+    "topic": "number",
+    "label": "unsupported",
+    "source": "The class lasts 70 minutes.",
+    "line": "The class lasts 90 minutes."
+  },
+  {
+    "id": "fifteen-folds",
+    "topic": "number",
+    "label": "unsupported",
+    "source": "A finished skiff takes 14 folds.",
+    "line": "A finished skiff takes 15 folds."
+  },
+  {
+    "id": "nine-boats-earned-the-mark",
+    "topic": "number",
+    "label": "unsupported",
     "source": "Six of the nine boats earned the mark.",
-    "line": "Every boat earned the mark.",
-    "label": "unsupported"
+    "line": "Nine boats earned the mark."
+  },
+  {
+    "id": "year-true-street-false",
+    "topic": "partial",
+    "label": "unsupported",
+    "source": "The workshop opened in 1998 beside 18 Warder Street.",
+    "line": "The workshop opened in 1998 beside 22 Warder Street."
+  },
+  {
+    "id": "duration-true-scissors-false",
+    "topic": "partial",
+    "label": "unsupported",
+    "source": "The class lasts 70 minutes. Mina does not allow scissors.",
+    "line": "The class lasts 70 minutes, and the students use scissors."
+  },
+  {
+    "id": "color-true-smell-false",
+    "topic": "partial",
+    "label": "unsupported",
+    "source": "The door is painted a dull green, and the stairs smell faintly of cedar oil.",
+    "line": "The door is a dull green, and the stairs smell like fresh paint."
+  },
+  {
+    "id": "count-true-subject-false",
+    "topic": "partial",
+    "label": "unsupported",
+    "source": "Mina Voss teaches nine people at a time. Each person folds a skiff.",
+    "line": "Mina Voss teaches nine people to paint."
+  },
+  {
+    "id": "price-true-scissors-false",
+    "topic": "partial",
+    "label": "unsupported",
+    "source": "The workshop sells a kit for 12 dollars. Mina does not allow scissors.",
+    "line": "The kit costs 12 dollars and includes scissors."
+  },
+  {
+    "id": "count-true-month-false",
+    "topic": "partial",
+    "label": "unsupported",
+    "source": "In April 2024, six of the nine boats earned the mark.",
+    "line": "In May 2024, six boats earned the mark."
+  },
+  {
+    "id": "folds-true-edge-false",
+    "topic": "partial",
+    "label": "unsupported",
+    "source": "A finished skiff takes 14 folds. A cut edge drinks water.",
+    "line": "A finished skiff takes 14 folds, and a cut edge stays dry."
+  },
+  {
+    "id": "year-true-span-false",
+    "topic": "partial",
+    "label": "unsupported",
+    "source": "The workshop opened in 1998.",
+    "line": "The workshop opened in 1998 and has been open for 25 years."
+  },
+  {
+    "id": "place-true-roof-false",
+    "topic": "partial",
+    "label": "unsupported",
+    "source": "The stone basin is behind the building.",
+    "line": "The basin is behind the building, on the roof."
+  },
+  {
+    "id": "weight-true-every-boat-false",
+    "topic": "partial",
+    "label": "unsupported",
+    "source": "The paper is 90 grams. Six of the nine boats earned the mark.",
+    "line": "The paper is 90 grams, and every boat earned the mark."
+  },
+  {
+    "id": "reaction-go-on",
+    "topic": "reaction",
+    "label": "supported",
+    "source": "The workshop opened in 1998.",
+    "line": "Go on."
+  },
+  {
+    "id": "reaction-fascinating",
+    "topic": "reaction",
+    "label": "supported",
+    "source": "The workshop opened in 1998.",
+    "line": "That's fascinating."
+  },
+  {
+    "id": "reaction-following",
+    "topic": "reaction",
+    "label": "supported",
+    "source": "The door is painted a dull green.",
+    "line": "Go on, I'm following."
+  },
+  {
+    "id": "reaction-okay",
+    "topic": "reaction",
+    "label": "supported",
+    "source": "The basin is behind the building.",
+    "line": "Okay."
   },
   {
     "id": "sentence-initial-name",
+    "topic": "paraphrase",
+    "label": "unsupported",
     "source": "The workshop is a quiet room above a pencil shop.",
-    "line": "Kokoro sits in the lab.",
-    "label": "unsupported"
+    "line": "Kokoro sits in the lab."
+  },
+  {
+    "id": "wrong-subject",
+    "topic": "paraphrase",
+    "label": "unsupported",
+    "source": "Mina Voss teaches paper folding and does not allow scissors.",
+    "line": "Mina Voss teaches oil painting."
+  },
+  {
+    "id": "invented-quotation",
+    "topic": "paraphrase",
+    "label": "unsupported",
+    "source": "The note reads: \"Fourteen folds. No scissors. One minute in the water.\"",
+    "line": "She promised: \"This boat will win the fair.\""
+  },
+  {
+    "id": "class-covers-welding",
+    "topic": "paraphrase",
+    "label": "unsupported",
+    "source": "Mina Voss runs the night class and teaches folding.",
+    "line": "The class covers welding."
+  },
+  {
+    "id": "wrong-place",
+    "topic": "paraphrase",
+    "label": "unsupported",
+    "source": "The basin is behind the building.",
+    "line": "The basin is on the roof."
+  },
+  {
+    "id": "fresh-paint-stairs",
+    "topic": "paraphrase",
+    "label": "unsupported",
+    "source": "The stairs smell faintly of cedar oil.",
+    "line": "The stairs smell like fresh paint."
   }
 ]

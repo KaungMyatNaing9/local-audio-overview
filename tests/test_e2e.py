@@ -1,3 +1,4 @@
+import importlib.util
 import json
 from pathlib import Path
 
@@ -60,8 +61,23 @@ def _kokoro_ready() -> bool:
     return model.is_file() and voices.is_file()
 
 
+def _kokoro_installed() -> bool:
+    return importlib.util.find_spec("kokoro_onnx") is not None
+
+
+def _kokoro_skip_reason() -> str | None:
+    if not _kokoro_ready():
+        return "Kokoro weights are not downloaded"
+    if not _kokoro_installed():
+        return "kokoro extra is not installed"
+    return None
+
+
+_KOKORO_SKIP = _kokoro_skip_reason()
+
+
 @pytest.mark.needs_weights
-@pytest.mark.skipif(not _kokoro_ready(), reason="Kokoro weights are not downloaded")
+@pytest.mark.skipif(_KOKORO_SKIP is not None, reason=_KOKORO_SKIP or "Kokoro is unavailable")
 def test_kokoro_two_voices_are_audible_and_distinct() -> None:
     model, voices = resolve_kokoro_paths("full")
     engine = KokoroEngine(model, voices)
