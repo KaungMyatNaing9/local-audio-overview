@@ -94,7 +94,10 @@ def write_audio(
         raise AudioOverviewError("Output must end in .mp3 or .wav.")
     if shutil.which("ffmpeg") is None:
         raise AudioOverviewError(
-            "ffmpeg is required to write MP3 files. Install ffmpeg, or use a .wav output path."
+            "ffmpeg was not found on PATH, so the MP3 was not written. "
+            "Install ffmpeg and run the command again. "
+            "Debian or Ubuntu: sudo apt install ffmpeg. "
+            "A .wav output path does not need ffmpeg."
         )
     wav_path = output.with_suffix(".wav.tmp")
     meta_path = output.with_suffix(".ffmeta.tmp")

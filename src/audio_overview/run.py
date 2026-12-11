@@ -144,10 +144,10 @@ def _kokoro_files() -> tuple[Path, Path]:
                 voices_path = int8_voices
     if not model_path.is_file() or not voices_path.is_file():
         raise AudioOverviewError(
-            "Kokoro model files were not found.\n"
+            "Kokoro weights were not found, so no audio was written.\n"
             f"Looked for the model at {model_path}\n"
             f"and the voices at {voices_path}.\n"
-            "Run: audio-overview download-models"
+            "Download them with: audio-overview download-models"
         )
     return model_path, voices_path
 

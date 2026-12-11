@@ -42,10 +42,13 @@ def main() -> int:
     entailment_missed_unsupported = 0
     disagreements = 0
     for case in cases:
+        label = case["label"]
+        if label not in {"supported", "unsupported"}:
+            raise AudioOverviewError(f"{case.get('id', '?')} has label {label!r}.")
         line = (ScriptLine("Maya", case["line"], "Check"),)
         lexical_flagged = bool(check_grounding(line, case["source"], HOSTS))
         entailment_flagged = bool(check_entailment(line, case["source"]))
-        is_supported = case["label"] == "supported"
+        is_supported = label == "supported"
         if is_supported:
             supported += 1
             lexical_ok = not lexical_flagged

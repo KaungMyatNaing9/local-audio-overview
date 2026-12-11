@@ -10,6 +10,7 @@ import pytest
 from audio_overview.cli import main
 from audio_overview.errors import AudioOverviewError
 from audio_overview.run import build_engine
+from audio_overview.runtime import require_supported_python
 from audio_overview.settings import Settings
 from audio_overview.speech.voices import download_models, list_voice_names
 from tests.conftest import SAMPLE
@@ -18,6 +19,28 @@ from tests.conftest import SAMPLE
 def test_help_and_version() -> None:
     assert main(["--help"]) == 0
     assert main(["--version"]) == 0
+
+
+def test_supported_python_versions() -> None:
+    require_supported_python((3, 10))
+    require_supported_python((3, 11))
+    require_supported_python((3, 12))
+
+
+def test_unsupported_python_is_a_clean_error(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    with pytest.raises(AudioOverviewError, match="3.10, 3.11, or 3.12"):
+        require_supported_python((3, 13))
+    with pytest.raises(AudioOverviewError, match="3.9"):
+        require_supported_python((3, 9))
+
+    def refuse() -> None:
+        require_supported_python((3, 13))
+
+    monkeypatch.setattr("audio_overview.cli.require_supported_python", refuse)
+    assert main(["--version"]) == 1
+    assert "3.13" in capsys.readouterr().err
 
 
 def test_missing_source_is_a_clean_error(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -128,7 +151,7 @@ def test_missing_kokoro_files_explain_how_to_download(
     monkeypatch.setenv("AUDIO_OVERVIEW_KOKORO_VOICES", str(tmp_path / "missing.bin"))
     settings = Settings(tts="kokoro")
     settings.validate()
-    with pytest.raises(AudioOverviewError, match="download-models"):
+    with pytest.raises(AudioOverviewError, match="Kokoro weights were not found"):
         build_engine(settings)
 
 

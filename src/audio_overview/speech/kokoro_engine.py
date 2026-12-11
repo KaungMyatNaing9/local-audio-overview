@@ -44,6 +44,12 @@ class KokoroEngine:
         try:
             self._kokoro = Kokoro(str(model_path), str(voices_path))
         except Exception as exc:
+            if "espeak" in str(exc).lower():
+                raise AudioOverviewError(
+                    "Kokoro could not load espeak-ng, which it uses to build phonemes. "
+                    "Install espeak-ng and run the command again. "
+                    "Debian or Ubuntu: sudo apt install espeak-ng."
+                ) from exc
             raise AudioOverviewError(f"Could not load Kokoro from {model_path}: {exc}") from exc
 
     def synthesize(self, text: str, voice: str) -> np.ndarray:

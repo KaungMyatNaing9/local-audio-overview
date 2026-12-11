@@ -9,7 +9,7 @@ from pathlib import Path
 
 from audio_overview import __version__
 from audio_overview.errors import AudioOverviewError, GroundingRejected
-from audio_overview.run import run_episode
+from audio_overview.runtime import require_supported_python
 from audio_overview.settings import (
     BACKENDS,
     ENGINES,
@@ -46,6 +46,11 @@ class _Help(argparse.ArgumentDefaultsHelpFormatter, argparse.RawDescriptionHelpF
 
 
 def main(argv: list[str] | None = None) -> int:
+    try:
+        require_supported_python()
+    except AudioOverviewError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
     args = list(sys.argv[1:] if argv is None else argv)
     if not args or args[0] in {"-h", "--help"}:
         _run_parser().print_help()
@@ -68,6 +73,8 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _run(argv: list[str]) -> int:
+    from audio_overview.run import run_episode
+
     parser = _run_parser()
     namespace = parser.parse_args(argv)
     backend = namespace.backend or os.environ.get(ENV_BACKEND) or "fake"
