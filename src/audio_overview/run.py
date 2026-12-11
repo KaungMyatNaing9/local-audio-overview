@@ -62,10 +62,11 @@ def run_episode(
     if draft.flags:
         _say(settings, format_flag_report(draft.flags))
     else:
-        _say(
-            settings,
-            "grounding: 0 flags (numbers, quotations, and proper names only)",
-        )
+        if settings.entailment:
+            detail = "lexical check plus entailment"
+        else:
+            detail = "numbers, quotations, and proper names only"
+        _say(settings, f"grounding: 0 flags ({detail})")
     output.parent.mkdir(parents=True, exist_ok=True)
     if settings.strict and draft.flags:
         paths = write_sidecars(output, document, draft, settings, None, None, None)

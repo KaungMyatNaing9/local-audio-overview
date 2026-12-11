@@ -1,0 +1,74 @@
+[
+  {
+    "id": "same-year",
+    "source": "The workshop opened in 1998.",
+    "line": "It opened in 1998.",
+    "label": "supported"
+  },
+  {
+    "id": "basin-paraphrase",
+    "source": "The basin is behind the building.",
+    "line": "The basin sits behind the building.",
+    "label": "supported"
+  },
+  {
+    "id": "folding-paraphrase",
+    "source": "Mina Voss teaches paper folding.",
+    "line": "Mina teaches a class about folding paper.",
+    "label": "supported"
+  },
+  {
+    "id": "quotation-in-the-source",
+    "source": "The note reads: \"Fourteen folds. No scissors. One minute in the water.\"",
+    "line": "The note reads: \"Fourteen folds. No scissors. One minute in the water.\"",
+    "label": "supported"
+  },
+  {
+    "id": "reaction",
+    "source": "The workshop opened in 1998.",
+    "line": "Go on.",
+    "label": "supported"
+  },
+  {
+    "id": "wrong-year",
+    "source": "The workshop opened in 1998.",
+    "line": "The workshop opened in 2005.",
+    "label": "unsupported"
+  },
+  {
+    "id": "invented-quotation",
+    "source": "The note reads: \"Fourteen folds. No scissors. One minute in the water.\"",
+    "line": "She promised: \"This boat will win the fair.\"",
+    "label": "unsupported"
+  },
+  {
+    "id": "twenty-five-years",
+    "source": "The workshop opened in 1998.",
+    "line": "They've been doing this for 25 years.",
+    "label": "unsupported"
+  },
+  {
+    "id": "wrong-subject",
+    "source": "Mina Voss teaches paper folding and does not allow scissors.",
+    "line": "Mina Voss teaches oil painting.",
+    "label": "unsupported"
+  },
+  {
+    "id": "wrong-place",
+    "source": "The basin is behind the building.",
+    "line": "The basin is on the roof.",
+    "label": "unsupported"
+  },
+  {
+    "id": "every-boat",
+    "source": "Six of the nine boats earned the mark.",
+    "line": "Every boat earned the mark.",
+    "label": "unsupported"
+  },
+  {
+    "id": "sentence-initial-name",
+    "source": "The workshop is a quiet room above a pencil shop.",
+    "line": "Kokoro sits in the lab.",
+    "label": "unsupported"
+  }
+]

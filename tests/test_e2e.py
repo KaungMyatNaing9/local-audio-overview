@@ -60,6 +60,7 @@ def _kokoro_ready() -> bool:
     return model.is_file() and voices.is_file()
 
 
+@pytest.mark.needs_weights
 @pytest.mark.skipif(not _kokoro_ready(), reason="Kokoro weights are not downloaded")
 def test_kokoro_two_voices_are_audible_and_distinct() -> None:
     model, voices = resolve_kokoro_paths("full")
