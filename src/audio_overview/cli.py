@@ -87,6 +87,7 @@ def _run(argv: list[str]) -> int:
         replay=namespace.replay,
         repair=not namespace.no_repair and not namespace.replay,
         strict=namespace.strict,
+        entailment=namespace.entailment,
         chunk_chars=namespace.chunk_chars,
         chunk_overlap=namespace.overlap,
         speech_rate=namespace.speech_rate,
@@ -192,6 +193,11 @@ def _run_parser() -> argparse.ArgumentParser:
         help="JSONL script to speak with the fake backend instead of the read-through",
     )
     parser.add_argument("--strict", action="store_true", help="stop before audio if grounding flags remain")
+    parser.add_argument(
+        "--entailment",
+        action="store_true",
+        help="also flag lines a local NLI model does not treat as entailed by the source",
+    )
     parser.add_argument(
         "--no-repair",
         action="store_true",

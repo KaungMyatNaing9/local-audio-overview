@@ -37,6 +37,8 @@ This repository is MIT licensed. The owner is Kaung (GitHub
 - A lexical grounding check flags numbers, quotations, and proper names that
   do not appear in the source. With a real model, one repair pass rewrites
   flagged lines. `--strict` refuses to render audio if any flag remains.
+  `--entailment` also scores each line with a small local NLI model. It is
+  off unless you pass the flag, and the lexical check still runs.
 - Turns are stitched with short pauses (longer when the section changes) into
   one MP3 or WAV, plus a transcript, chapter JSON, and chapter markers inside
   the MP3.
@@ -44,9 +46,11 @@ This repository is MIT licensed. The owner is Kaung (GitHub
 ## What it does not do
 
 - It does not OCR scanned PDFs.
-- It does not prove that a paraphrase is true to the source. A line with no
-  number, quotation, or proper name is not flagged. A name that is only the
-  first word of a sentence is not flagged either.
+- The default check does not prove that a paraphrase is true to the source.
+  A line with no number, quotation, or proper name is not flagged. A name
+  that is only the first word of a sentence is not flagged either.
+  `--entailment` is a local model verdict on that gap. It can still miss a
+  fair paraphrase or accept a line that only sounds supported.
 - Repo episodes are grounded on the summary, not on files that were not opened.
 - Speech is English (`en-us`, `en-gb`). The voice file contains other
   languages; this release does not phonemize them.
@@ -143,6 +147,7 @@ Useful flags:
 | `--base-url` | Ollama's local port, or `AUDIO_OVERVIEW_BASE_URL` | OpenAI-compatible `/v1` root |
 | `--replay` | none | JSONL script; forces the fake backend and skips repair |
 | `--strict` | off | exit 2 instead of writing audio when grounding flags remain |
+| `--entailment` | off | also score lines with a local NLI model |
 | `--no-repair` | repair is on for real models | skip the rewrite pass |
 | `--tts` | `kokoro` | `kokoro` or `tone` |
 | `--speech-rate` | `1.0` | Kokoro speed, 0.5 to 2.0 |
@@ -209,23 +214,67 @@ double.
 Host names are allowed even when the document never mentions them. Reactions
 such as "Go on" are not facts and are not flagged.
 
+`--entailment` runs after that check. It loads
+[cross-encoder/nli-deberta-v3-xsmall](https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall)
+(Apache-2.0) from `~/.cache/audio-overview/nli/` and flags a line when no
+source sentence or paragraph is entailed. "Go on" and "That's fascinating"
+are not scored. Install the extra with `pip install -e ".[entailment]"`.
+`AUDIO_OVERVIEW_NLI_MODEL` can point at the model directory.
+
+The labeled lines live in `tests/fixtures/grounding_labels.json`. This command
+prints the comparison. The figures below are its stdout:
+
+```bash
+python scripts/compare_grounding.py
+```
+
+```text
+model: cross-encoder/nli-deberta-v3-xsmall
+threshold: 0.5
+labeled: 12
+supported: 5
+unsupported: 7
+lexical_correct: 8
+entailment_correct: 12
+lexical_missed_unsupported: 4
+entailment_missed_unsupported: 0
+disagreements: 4
+```
+
+The first run downloads the weights. The test suite does not.
+
 ## Tests
 
 ```bash
-pip install -e ".[kokoro,dev]"
-pytest
-ruff check src tests
+pip install -e ".[dev]"
+pytest -rs
+ruff check src tests scripts
 ```
 
-52 tests, all passing on this machine. They cover markdown, plain text, PDF
-(including a blank page), HTML article extraction, URL ingest with a fake
-fetcher, a local repo (README and a function signature in, `node_modules` out),
-chunk size and overlap, script schema, the grounding cases above, the fake
-read-through, the repair pass with a scripted reply sequence, the OpenAI
-request shape, stitching and MP3 chapters, the CLI, and an end-to-end run with
-the fake script plus the tone engine. One test synthesizes two Kokoro lines
-when the weights are already downloaded, and skips otherwise. Tests do not use
-the network.
+GitHub Actions runs that lint, then `pytest -rs`, on Python 3.10, 3.11, and
+3.12. The runner installs `ffmpeg` and does not download Kokoro or the NLI
+model.
+
+Without those weights, `pytest -rs` reported:
+
+```text
+59 passed, 2 skipped
+SKIPPED [1] tests/test_e2e.py:63: Kokoro weights are not downloaded
+SKIPPED [1] tests/test_entailment.py:168: NLI model weights are not downloaded
+```
+
+The 59 passed tests are what CI runs. The two skipped tests need downloaded
+weights, and neither test uses the network. One synthesizes two Kokoro lines
+(`audio-overview download-models`). The other scores the labeled lines above
+once `python scripts/compare_grounding.py` has saved the NLI model.
+
+The suite covers markdown, plain text, PDF (including a blank page), HTML
+article extraction, URL ingest with a fake fetcher, a local repo (README and
+a function signature in, `node_modules` out), chunk size and overlap, script
+schema, the grounding cases above, the entailment threshold and reactions,
+the labeled file, the fake read-through, the repair pass with a scripted
+reply sequence, the OpenAI request shape, stitching and MP3 chapters, the
+CLI, and an end-to-end run with the fake script plus the tone engine.
 
 ## Speed on the machine that built 0.1.0
 

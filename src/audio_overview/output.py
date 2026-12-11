@@ -6,6 +6,7 @@ import json
 from collections.abc import Sequence
 from pathlib import Path
 
+from audio_overview.script.entailment import ENTAILMENT_THRESHOLD, MODEL_ID
 from audio_overview.script.schema import script_to_jsonl
 from audio_overview.settings import Settings
 from audio_overview.types import Chapter, Document, ScriptDraft, TimedLine
@@ -64,6 +65,16 @@ def render_transcript(
     duration_ms: int,
 ) -> str:
     flag_count = len({flag.line_index for flag in draft.flags})
+    if draft.entailment:
+        note = (
+            "The lexical check still runs. An NLI model also scores each line",
+            "against the source. A high score is not a proof the line is supported.",
+        )
+    else:
+        note = (
+            "The grounding check looks for numbers, quotations, and proper names that",
+            "are not in the source. It does not prove that a paraphrase is entailed.",
+        )
     lines = [
         f"# {document.title}",
         "",
@@ -75,8 +86,7 @@ def render_transcript(
         f"- Duration: {format_duration(duration_ms)}",
         f"- Grounding flags: {flag_count}",
         "",
-        "The grounding check looks for numbers, quotations, and proper names that",
-        "are not in the source. It does not prove that a paraphrase is entailed.",
+        *note,
         "",
     ]
     current = None
@@ -92,14 +102,26 @@ def render_transcript(
 
 
 def _grounding_json(draft: ScriptDraft) -> str:
-    payload = {
-        "method": "lexical",
-        "checked": ["numbers", "quotations", "proper_names"],
-        "not_checked": (
+    if draft.entailment:
+        method = "lexical+entailment"
+        checked = ["numbers", "quotations", "proper_names", "entailment"]
+        not_checked = (
+            "The entailment model can still miss a fair paraphrase or accept a line "
+            "that only sounds supported. A name that is only the first word of a "
+            "sentence is still not a lexical flag."
+        )
+    else:
+        method = "lexical"
+        checked = ["numbers", "quotations", "proper_names"]
+        not_checked = (
             "A line with no number, quotation, or proper name is not flagged, "
             "so a paraphrase can still add a claim this check will miss. "
             "A name that is only the first word of a sentence is also not flagged."
-        ),
+        )
+    payload = {
+        "method": method,
+        "checked": checked,
+        "not_checked": not_checked,
         "backend": draft.backend,
         "repaired": draft.repaired,
         "line_count": len(draft.lines),
@@ -117,6 +139,9 @@ def _grounding_json(draft: ScriptDraft) -> str:
             for flag in draft.flags
         ],
     }
+    if draft.entailment:
+        payload["entailment_model"] = MODEL_ID
+        payload["entailment_threshold"] = ENTAILMENT_THRESHOLD
     return json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
 
 

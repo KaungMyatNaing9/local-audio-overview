@@ -2,7 +2,7 @@
 
 0.1.0 is a local command: ingest a source, write a two-host script, check a
 few kinds of unsupported facts, and render an English MP3 with Kokoro. The
-items below are not started.
+items below are not started, apart from the optional entailment check.
 
 ## A generated conversation that stays honest
 
@@ -13,9 +13,9 @@ is to run real local models, keep the prompts that survive the grounding
 check, and record the failures (bad JSON, invented numbers, endless repair)
 instead of guessing.
 
-A later grounding check can use a small entailment model for paraphrases.
-The lexical check should stay, because it is deterministic and it does not
-invent a verdict of its own.
+An optional grounding check uses a small local entailment model for
+paraphrases. Pass `--entailment`. The lexical check still runs, because it
+is deterministic and it does not invent a verdict of its own.
 
 ## Web UI
 

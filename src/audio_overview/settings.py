@@ -21,6 +21,7 @@ ENV_TIMEOUT = "AUDIO_OVERVIEW_TIMEOUT"
 ENV_MODEL_DIR = "AUDIO_OVERVIEW_MODEL_DIR"
 ENV_KOKORO_MODEL = "AUDIO_OVERVIEW_KOKORO_MODEL"
 ENV_KOKORO_VOICES = "AUDIO_OVERVIEW_KOKORO_VOICES"
+ENV_NLI_MODEL = "AUDIO_OVERVIEW_NLI_MODEL"
 
 
 @dataclass
@@ -40,6 +41,7 @@ class Settings:
     replay: str | None = None
     repair: bool = True
     strict: bool = False
+    entailment: bool = False
     chunk_chars: int = 4000
     chunk_overlap: int = 200
     speech_rate: float = 1.0

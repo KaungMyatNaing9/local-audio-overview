@@ -6,10 +6,11 @@ from typing import Protocol
 
 from audio_overview.ingest.chunk import chunk_text
 from audio_overview.script import prompts
+from audio_overview.script.entailment import check_entailment
 from audio_overview.script.grounding import check_grounding
 from audio_overview.script.schema import parse_outline, parse_points, parse_script
 from audio_overview.settings import Settings
-from audio_overview.types import Document, ScriptDraft
+from audio_overview.types import Document, GroundingFlag, ScriptDraft, ScriptLine
 
 # One outline call while the source still fits a small local context.
 # Longer sources are noted chunk by chunk, then merged.
@@ -38,15 +39,14 @@ def write_script(document: Document, backend: LanguageBackend, settings: Setting
         prompts.script_messages(document, outline, settings, include_source=include_source)
     )
     lines = parse_script(script_raw, settings.host_a, settings.host_b)
-    allowed = _allowed_names(settings)
-    flags = check_grounding(lines, document.text, allowed)
+    flags = _grounding_flags(lines, document, settings)
     repaired = False
     if flags and settings.repair:
         repaired_raw = backend.complete(
             prompts.repair_messages(document, lines, flags, settings, include_source=include_source)
         )
         lines = parse_script(repaired_raw, settings.host_a, settings.host_b)
-        flags = check_grounding(lines, document.text, allowed)
+        flags = _grounding_flags(lines, document, settings)
         repaired = True
     return ScriptDraft(
         lines=lines,
@@ -54,7 +54,19 @@ def write_script(document: Document, backend: LanguageBackend, settings: Setting
         flags=flags,
         backend=backend.name,
         repaired=repaired,
+        entailment=settings.entailment,
     )
+
+
+def _grounding_flags(
+    lines: tuple[ScriptLine, ...] | list[ScriptLine],
+    document: Document,
+    settings: Settings,
+) -> tuple[GroundingFlag, ...]:
+    flags = check_grounding(lines, document.text, _allowed_names(settings))
+    if settings.entailment:
+        flags = flags + check_entailment(lines, document.text)
+    return flags
 
 
 def _allowed_names(settings: Settings) -> set[str]:

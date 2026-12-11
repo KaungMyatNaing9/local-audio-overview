@@ -69,6 +69,7 @@ class ScriptDraft:
     flags: tuple[GroundingFlag, ...]
     backend: str
     repaired: bool
+    entailment: bool = False
 
 
 @dataclass(frozen=True)
